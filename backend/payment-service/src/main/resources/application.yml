@@ -1,0 +1,32 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/payments_db}
+    username: ${SPRING_DATASOURCE_USERNAME:ecommerce}
+    password: ${SPRING_DATASOURCE_PASSWORD:ecommerce}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka}
+
+stripe:
+  secret-key: ${STRIPE_SECRET_KEY:sk_test_replace_me}
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_replace_me}
+  success-url: ${PAYMENT_SUCCESS_URL:http://localhost:5173}
+  cancel-url: ${PAYMENT_CANCEL_URL:http://localhost:5173}
